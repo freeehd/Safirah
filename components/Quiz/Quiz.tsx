@@ -119,6 +119,13 @@ const Quiz: React.FC<QuizProps> = ({ onClose }) => {
     }, [hasStarted]);
 
     const [submitting, setSubmitting] = useState(false);
+    const resultTitle = result ? resultsData[result].title : "Alignment Quiz";
+    const freeSessionHref = `mailto:hirahsafi@gmail.com?subject=${encodeURIComponent("Free Alignment Session Request")}&body=${encodeURIComponent(
+        `Hi Hirah,\n\nI completed the free Alignment Quiz and would like to arrange a free session.\n\nMy result: ${resultTitle}\n\nThank you.`
+    )}`;
+    const referralHref = `mailto:hirahsafi@gmail.com?subject=${encodeURIComponent("Professional Referral Request")}&body=${encodeURIComponent(
+        `Hi Hirah,\n\nI completed the free Alignment Quiz and would appreciate a referral to another professional if that would be a better fit.\n\nMy result: ${resultTitle}\n\nThank you.`
+    )}`;
 
     const captureLead = async () => {
         try {
@@ -198,12 +205,17 @@ const Quiz: React.FC<QuizProps> = ({ onClose }) => {
 
             {!hasStarted ? (
                 <div className={`quiz-content intro-screen ${isIntroLeaving ? 'leaving' : ''}`}>
-                    <h2 className="quiz-question">Welcome — let’s create space for insight</h2>
-                    <p style={{ maxWidth: 600, margin: '0 auto 1.25rem', opacity: 0.9 }}>
-                        You’re in a safe, gentle place. This short mindset quiz is here to help you notice what’s already within you, with warmth and zero judgment.
+                    <h1 id="quiz-intro-heading" className="quiz-question">
+                        Why Do I Feel Stuck When I'm Doing Everything Right?
+                    </h1>
+                    <p className="quiz-intro-subtitle">
+                        The free Alignment Quiz for ambitious Muslim women
                     </p>
-                    <p style={{ maxWidth: 620, margin: '0 auto 2rem' }}>
-                        <strong>Instructions:</strong> Read each statement and choose the option that is your most honest, immediate thought. Don’t overthink it!
+                    <p className="quiz-intro-description">
+                        You pray, you plan, you push, and something still feels off. This short quiz is gentle, honest and free of judgment. Answer with your first thought, and by the end you'll clearly see the real problem you've been struggling with.
+                    </p>
+                    <p className="quiz-next-step-promise">
+                        Then choose your next step: book a free session with me, or I'll point you to another professional who can support you.
                     </p>
                     <div className="start-area" onMouseEnter={() => setStartBloomTrigger((v) => v + 1)}>
                         <div className="start-bloom">
@@ -215,7 +227,7 @@ const Quiz: React.FC<QuizProps> = ({ onClose }) => {
                             onFocus={() => setStartBloomTrigger((v) => v + 1)}
                             onTouchStart={() => setStartBloomTrigger((v) => v + 1)}
                         >
-                            Start Quiz
+                            Find My Alignment
                         </button>
                     </div>
                 </div>
@@ -237,9 +249,9 @@ const Quiz: React.FC<QuizProps> = ({ onClose }) => {
                 </div>
             ) : showCapture ? (
                 <div className="quiz-content">
-                    <h2 className="quiz-question">You’re one step away from your personalized blueprint</h2>
+                    <h2 className="quiz-question">Your Alignment Insight Is Ready</h2>
                     <p style={{ maxWidth: 640, margin: '0 auto 1.25rem', opacity: 0.9 }}>
-                        Enter your name and email to receive your tailored blueprint in your inbox. We’ll personalize it just for you.
+                        Enter your name and email to view your quiz result and next-step recommendation.
                     </p>
                     <form
                         onSubmit={async (e) => {
@@ -284,12 +296,19 @@ const Quiz: React.FC<QuizProps> = ({ onClose }) => {
                             <div className="results-bloom">
                                 <FlowerBloom playTrigger={resultsEntered ? 1 : 0} size={360} idSuffix="results" glow={true} showRing={true} />
                             </div>
-                            <h2 className="results-title">{leadName ? `${leadName}, ` : ''}Your Blueprint: <strong>{resultsData[result].title}</strong></h2>
+                            <h2 className="results-title">{leadName ? `${leadName}, ` : ''}Your Alignment Insight: <strong>{resultsData[result].title}</strong></h2>
                             <p style={{ margin: '0 auto 1.25rem', maxWidth: 700 }}>{resultsData[result].description}</p>
                             <p className="results-next" style={{ margin: '0 auto 1.75rem', maxWidth: 700 }}><strong>Your Next Step:</strong> {resultsData[result].nextStep}</p>
-                            <div className="results-actions">
-                                <button onClick={onClose} className="cta-button results-cta">Go Back Home</button>
-                                <a href="/events" className="cta-button results-cta">See Upcoming Events</a>
+                            <p className="results-support-copy">
+                                Choose the support that feels right. Email Hirah to arrange a free session, or ask for a referral if another professional would be a better fit.
+                            </p>
+                            <div className="results-actions" role="group" aria-label="Choose your next step">
+                                <a href={freeSessionHref} className="cta-button results-cta">
+                                    Email Hirah to arrange a free session
+                                </a>
+                                <a href={referralHref} className="cta-button results-cta results-cta-secondary">
+                                    Ask for a professional referral
+                                </a>
                             </div>
                         </>
                     )}
