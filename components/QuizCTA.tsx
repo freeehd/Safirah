@@ -326,7 +326,7 @@ const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
           Why Do I Feel Stuck When I'm Doing Everything Right?
         </h2>
         <p className="section-subtitle font-lato text-base sm:text-lg mt-4 opacity-90 text-[color:var(--text-color,#57534E)]">
-          The free Alignment Quiz for ambitious Muslim women.
+          The free Alignment Quiz for ambitious Muslim women
         </p>
 
         {/* bullets */}
