@@ -22,7 +22,7 @@
 .quiz-cta-section::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   width: 19rem;
   height: 19rem;
   border-radius: 50%;
