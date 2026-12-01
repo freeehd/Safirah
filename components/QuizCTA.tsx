@@ -319,59 +319,22 @@ const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
 
       {/* content */}
       <div className="quiz-cta-text relative z-10 text-center max-w-5xl mx-auto">
-        {/* Prominent top heading to emphasize the quiz */}
-        <div className="mx-auto mb-3 sm:mb-4 max-w-fit">
-          <h3
-            className="inline-flex items-center gap-2 rounded-xl px-4 sm:px-5 py-2 text-lg sm:text-xl font-semibold tracking-wide text-[color:var(--text-color,#2A7F62)] bg-[rgba(42,127,98,0.12)] ring-1 ring-[rgba(42,127,98,0.35)] shadow-sm"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 2l1.9 4.6L19 7.2l-3.3 3 0.9 4.8L12 13.9 7.4 15l0.9-4.8L5 7.2l5.1-0.6L12 2z"
-                fill="currentColor"
-                opacity="0.9"
-              />
-            </svg>
-            <span>Take the Quiz Now</span>
-          </h3>
-        </div>
-        {/* NEW: clear quiz badge */}
-        <div
-          className="mx-auto inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-1.5 sm:py-2 text-sm sm:text-base font-semibold ring-2 tracking-wide shadow-sm"
-          style={{
-            color: "var(--text-color,#2A7F62)",
-            backgroundColor: "rgba(42,127,98,0.18)",
-            borderColor: "rgba(42,127,98,0.5)",
-            boxShadow: "0 4px 14px rgba(42,127,98,0.16), inset 0 1px 0 rgba(255,255,255,0.6)",
-          }}
-          aria-label="Interactive Quiz"
-        >
-          {/* tiny sparkle/quiz icon (inline SVG, no new deps) */}
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12 2l1.9 4.6L19 7.2l-3.3 3 0.9 4.8L12 13.9 7.4 15l0.9-4.8L5 7.2l5.1-0.6L12 2z"
-              fill="currentColor"
-              opacity="0.9"
-            />
-          </svg>
-          <span>Interactive Quiz</span>
-        </div>
-
-        <h2
+                <h2
           id="quiz-cta-heading"
           className="font-playfair text-4xl sm:text-5xl leading-tight tracking-tight text-[color:var(--text-color,#57534E)] mt-3"
         >
-          Discover Your Path to Inner Peace &amp; Abundance
+          Why Do I Feel Stuck When I'm Doing Everything Right?
         </h2>
         <p className="section-subtitle font-lato text-base sm:text-lg mt-4 opacity-90 text-[color:var(--text-color,#57534E)]">
-          A short, insightful quiz crafted to reveal where you are — and what you need next.
+          The free Alignment Quiz for ambitious Muslim women.
         </p>
 
         {/* bullets */}
         <div className="bullet-cards mt-8 grid gap-3 sm:gap-4 sm:grid-cols-3">
           {[
-            "Gain self-awareness about your inner blocks and strengths as a female business owner",
-            "Get tailored advice that resonates with your unique journey",
-            "Access free tools to begin transforming your mindset and attracting more blessings",
+            "See the pattern behind what's been keeping you stuck",
+            "Understand where your intentions and actions may feel out of alignment",
+            "Leave with a clearer next step based on the support you need",
           ].map((text, i) => (
             <div
               key={i}
@@ -442,7 +405,7 @@ const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
               backgroundColor: "#2A7F62",
               color: "#ffffff",
             }}
-            aria-label="Start the Mindset Quiz now"
+            aria-label="Find My Alignment"
             onClick={onGo}
             onFocus={triggerMainBloom}
             onMouseEnter={(e) => {
@@ -458,7 +421,7 @@ const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
             }}
             onTouchStart={triggerMainBloom}
           >
-            Enter The Garden
+            Find My Alignment
           </button>
         </div>
       </div>
