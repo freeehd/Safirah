@@ -16,14 +16,9 @@ interface QuizCTAProps {
 
 const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
   const sectionRef = useRef<HTMLElement>(null);
-  const [isHoveringButton, setIsHoveringButton] = useState(false);
-  const [orbPosition, setOrbPosition] = useState({ x: 0, y: 0 });
   const [isBlooming, setIsBlooming] = useState(false);
-  const [isMouseInside, setIsMouseInside] = useState(false);
   const [bloomTrigger, setBloomTrigger] = useState(0);
   const [bloomShown, setBloomShown] = useState(false);
-  const [showWateringCan, setShowWateringCan] = useState(false);
-  const [wateringCanPos, setWateringCanPos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [floaters, setFloaters] = useState<Array<{ id: number; dx: number; dy: number; size: number; dur: number }>>([]);
   const [gardenBlooms, setGardenBlooms] = useState<
     Array<{
@@ -115,67 +110,6 @@ const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
     return () => observer.disconnect();
   }, []);
 
-  // — Smart mouse tracking (throttled) —
-  const rafRef = useRef<number | null>(null);
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    setOrbPosition({ x, y });
-
-    const mx = x / rect.width - 0.5;
-    const my = y / rect.height - 0.5;
-
-    if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    rafRef.current = requestAnimationFrame(() => {
-      sectionRef.current?.style.setProperty("--mx", String(mx));
-      sectionRef.current?.style.setProperty("--my", String(my));
-    });
-  };
-
-  // — Orb presentation —
-  const orbStyle: React.CSSProperties = {
-    transform: `translate(calc(${orbPosition.x}px - 50%), calc(${orbPosition.y}px - 50%))`,
-    width: isHoveringButton ? "560px" : "380px",
-    height: isHoveringButton ? "560px" : "380px",
-    opacity: isMouseInside ? (isHoveringButton ? 0.95 : 0.85) : 0.18,
-  };
-
-  // — Watering can follows the button hover —
-  const handleButtonMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const rect = section.getBoundingClientRect();
-    const cursorX = e.clientX - rect.left;
-    const cursorY = e.clientY - rect.top;
-    setWateringCanPos({ x: cursorX - 100, y: cursorY - 100 });
-  };
-
-  const triggerMainBloom = () => {
-    setBloomShown(true);
-    setBloomTrigger((v) => v + 1);
-  };
-
-  // — Ambient floating blooms —
-  const spawnFloatingBlooms = (count = 2) => {
-    const items: Array<{ id: number; dx: number; dy: number; size: number; dur: number }> = [];
-    for (let i = 0; i < count; i++) {
-      const id = ++floaterIdRef.current;
-      items.push({
-        id,
-        dx: (Math.random() - 0.5) * 140,
-        dy: (Math.random() - 0.5) * 50,
-        size: 100 + Math.random() * 60,
-        dur: 1.8 + Math.random() * 0.5,
-      });
-    }
-    setFloaters((prev) => [...prev, ...items]);
-    const maxDur = Math.max(...items.map((i) => i.dur));
-    window.setTimeout(() => {
-      setFloaters((prev) => prev.filter((f) => !items.some((i) => i.id === f.id)));
-    }, (maxDur + 0.25) * 1000);
-  };
-
   // — Launch the quiz with a blooming garden moment —
   const onGo = () => {
     const isMobile = typeof window !== "undefined" && window.innerWidth <= 640;
@@ -240,47 +174,9 @@ const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
   return (
     <section
       ref={sectionRef}
-      className="
-        quiz-cta-section relative overflow-hidden
-        px-5 sm:px-8 py-16 md:py-20
-        mx-auto max-w-7xl
-        rounded-3xl
-        ring-1 shadow-sm
-        bg-[rgba(255,255,255,0.65)] backdrop-blur
-      "
-      style={{ borderColor: "rgba(42,127,98,0.28)" }}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsMouseInside(true)}
-      onMouseLeave={() => setIsMouseInside(false)}
+      className="quiz-cta-section relative mx-auto max-w-7xl overflow-hidden"
       aria-labelledby="quiz-cta-heading"
     >
-      {/* soft gradient halo that follows the cursor */}
-      <div className="mindful-orb" style={orbStyle} aria-hidden />
-
-      {/* ambient soft background glow */}
-      <div className="ambient-glow" aria-hidden />
-
-      {/* whimsical watering can that follows the CTA hover */}
-      <img
-        src={wateringCanGif}
-        alt=""
-        aria-hidden
-        className="watering-can pointer-events-none"
-        style={{
-          transform: `translate(${wateringCanPos.x}px, ${wateringCanPos.y}px) scale(${showWateringCan ? 1 : 0.85})`,
-          opacity: showWateringCan ? 1 : 0,
-        }}
-      />
-
-      {/* subtle bokeh only when not blooming */}
-      {!isBlooming && (
-        <div className="bokeh-layer" aria-hidden>
-          {Array.from({ length: 4 }).map((_, i) => (
-            <span key={i} className={`bokeh b${i + 1}`} />
-          ))}
-        </div>
-      )}
-
       {/* ground layer */}
       <GrassWave className="grass-wave" />
 
@@ -338,12 +234,7 @@ const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
           ].map((text, i) => (
             <div
               key={i}
-              className="
-                bullet-card rounded-2xl px-4 py-4 sm:px-5 sm:py-5
-                bg-white/80 backdrop-blur ring-1 shadow-sm
-                text-left
-              "
-              style={{ borderColor: "rgba(42,127,98,0.28)" }}
+              className="bullet-card text-left"
             >
               <span className="card-icon mr-2 inline-flex" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20">
@@ -393,35 +284,16 @@ const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
 
           <button
             type="button"
-            className="
-              cta-button relative inline-flex items-center justify-center
-              rounded-full px-7 py-3
-              text-white font-medium
-              transition-transform
-              focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
-              shadow-sm
-            "
-            style={{
-              backgroundColor: "#2A7F62",
-              color: "#ffffff",
-            }}
+            className="quiz-cta-button relative inline-flex items-center justify-center"
             aria-label="Find My Alignment"
             onClick={onGo}
             onFocus={triggerMainBloom}
-            onMouseEnter={(e) => {
-              triggerMainBloom();
-              setIsHoveringButton(true);
-              setShowWateringCan(true);
-              handleButtonMouseMove(e);
-            }}
-            onMouseMove={handleButtonMouseMove}
-            onMouseLeave={() => {
-              setIsHoveringButton(false);
-              setShowWateringCan(false);
-            }}
             onTouchStart={triggerMainBloom}
           >
-            Find My Alignment
+            <span>Find My Alignment</span>
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10h11M10 5l5 5-5 5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </button>
         </div>
       </div>
