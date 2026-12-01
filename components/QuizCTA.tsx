@@ -319,7 +319,7 @@ const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
 
       {/* content */}
       <div className="quiz-cta-text relative z-10 text-center max-w-5xl mx-auto">
-                <h2
+        <h2
           id="quiz-cta-heading"
           className="font-playfair text-4xl sm:text-5xl leading-tight tracking-tight text-[color:var(--text-color,#57534E)] mt-3"
         >
