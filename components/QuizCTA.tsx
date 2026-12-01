@@ -1,6 +1,5 @@
 "use client";
 
-import type React from "react";
 import { useState, useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import FlowerBloom from "./FlowerBloom";
@@ -12,11 +11,8 @@ interface QuizCTAProps {
   onStartQuiz: () => void;
 }
 
-const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
+const QuizCTA = ({ onStartQuiz }: QuizCTAProps) => {
   const sectionRef = useRef<HTMLElement>(null);
-  const [bloomTrigger, setBloomTrigger] = useState(0);
-  const [bloomShown, setBloomShown] = useState(false);
-  const [floaters, setFloaters] = useState<Array<{ id: number; dx: number; dy: number; size: number; dur: number }>>([]);
   const [gardenBlooms, setGardenBlooms] = useState<
     Array<{
       id: number;
@@ -158,7 +154,6 @@ const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
     }
 
     setGardenBlooms(items);
-    spawnFloatingBlooms(2);
 
     window.setTimeout(() => {
       setGardenBlooms([]);
@@ -227,10 +222,7 @@ const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
             "Understand where your intentions and actions may feel out of alignment",
             "Leave with a clearer next step based on the support you need",
           ].map((text, i) => (
-            <div
-              key={i}
-              className="bullet-card text-left"
-            >
+            <div key={i} className="bullet-card text-left">
               <span className="card-icon mr-2 inline-flex" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20">
                   <defs>
@@ -257,33 +249,11 @@ const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
 
         {/* CTA */}
         <div className="button-container mt-8 sm:mt-10">
-          {bloomShown && <FlowerBloom className="bloom-animation pointer-events-none" size={300} playTrigger={bloomTrigger} />}
-
-          <div className="bloom-floaters pointer-events-none" aria-hidden>
-            {floaters.map((f) => (
-              <div
-                key={f.id}
-                className="bloom-floater"
-                style={
-                  {
-                    ["--dx" as any]: `${f.dx}px`,
-                    ["--dy" as any]: `${f.dy}px`,
-                    ["--bloom-dur" as any]: `${f.dur}s`,
-                  } as React.CSSProperties
-                }
-              >
-                <FlowerBloom playTrigger={f.id} size={f.size} />
-              </div>
-            ))}
-          </div>
-
           <button
             type="button"
             className="quiz-cta-button relative inline-flex items-center justify-center"
             aria-label="Find My Alignment"
             onClick={onGo}
-            onFocus={triggerMainBloom}
-            onTouchStart={triggerMainBloom}
           >
             <span>Find My Alignment</span>
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
