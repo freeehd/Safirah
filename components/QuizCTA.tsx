@@ -8,15 +8,12 @@ import GardenStem from "./GardenStem";
 import GrassWave from "./GrassWave";
 import "./QuizCTA.css"; // keep your existing css (class hooks are preserved)
 
-const wateringCanGif = "/assets/watering-can.gif";
-
 interface QuizCTAProps {
   onStartQuiz: () => void;
 }
 
 const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
   const sectionRef = useRef<HTMLElement>(null);
-  const [isBlooming, setIsBlooming] = useState(false);
   const [bloomTrigger, setBloomTrigger] = useState(0);
   const [bloomShown, setBloomShown] = useState(false);
   const [floaters, setFloaters] = useState<Array<{ id: number; dx: number; dy: number; size: number; dur: number }>>([]);
@@ -161,12 +158,10 @@ const QuizCTA: React.FC<QuizCTAProps> = ({ onStartQuiz }) => {
     }
 
     setGardenBlooms(items);
-    setIsBlooming(true);
     spawnFloatingBlooms(2);
 
     window.setTimeout(() => {
       setGardenBlooms([]);
-      setIsBlooming(false);
       onStartQuiz();
     }, 1600);
   };
