@@ -2,38 +2,36 @@
 
 import { useRouter } from 'next/navigation';
 import Hero from '@/components/Hero';
-import ShiftToSuccess from '@/components/ShiftToSuccess';
-import Benefits from '@/components/Benefits';
-import Footer from '@/components/Footer';
-import QuizCTA from '@/components/QuizCTA';
-import Services from '@/components/Services';
-import Script from 'next/script';
-import TestimonialSection from '@/components/TestimonialSection';
 import FeaturedEventsSection from '@/components/FeaturedEventsSection';
+import Services from '@/components/Services';
+import CommunityMomentsSection from '@/components/CommunityMomentsSection';
+import HowItWorksSection from '@/components/HowItWorksSection';
+import QuizCTA from '@/components/QuizCTA';
+import Benefits from '@/components/Benefits';
+import TestimonialSection from '@/components/TestimonialSection';
+import ShiftToSuccess from '@/components/ShiftToSuccess';
+import LandingFaqSection from '@/components/LandingFaqSection';
+import ClarityBannerSection from '@/components/ClarityBannerSection';
+import KitPopupModal from '@/components/KitPopupModal';
+import Footer from '@/components/Footer';
 
 const HomePageClient = () => {
   const router = useRouter();
- 
 
   return (
     <div className="page-wrapper">
-     
-  {/* ConvertKit/Kit popup form */}
-        <Script
-          id="kit-popup-beed771b1c"
-          src="https://hirah-safi-coach.kit.com/beed771b1c/index.js"
-          strategy="afterInteractive"
-          data-uid="beed771b1c"
-        />
+      <KitPopupModal />
       <Hero />
       <FeaturedEventsSection />
       <Services />
-         <QuizCTA onStartQuiz={() => router.push('/quiz')} />
-            <Benefits />
-<TestimonialSection />
+      <CommunityMomentsSection />
+      <HowItWorksSection />
+      <QuizCTA onStartQuiz={() => router.push('/quiz')} />
+      <Benefits />
+      <TestimonialSection />
       <ShiftToSuccess />
-   
-    
+      <LandingFaqSection />
+      <ClarityBannerSection />
       <Footer />
     </div>
   );

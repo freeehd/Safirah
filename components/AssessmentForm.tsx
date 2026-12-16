@@ -305,7 +305,7 @@ export default function AssessmentForm() {
                                                             </div>
                                                        </div>
                                                   )}
-                                                  <span className="relative z-10">Submit Answers & Lock In Savings</span>
+                                                  <span className="relative z-10">Send My Answers</span>
                                                   <ArrowRight size={16} className="relative z-10 group-hover:translate-x-1 transition-transform duration-300" />
                                              </button>
                                         </div>
@@ -344,9 +344,7 @@ export default function AssessmentForm() {
                               </h3>
                               
                               <p className="text-[16px] md:text-[17px] leading-[1.7] text-[#4F4541] max-w-xl mx-auto mb-10">
-                                   Your diagnostic answers have been beautifully logged. By taking these five minutes to face yourself with radical honesty, you have officially initialized your path of <em className="font-playfair text-[#725853]">The Becoming</em>. 
-                                   <br />
-                                   <span className="block mt-3 text-[15px] font-semibold text-[#725853]">Your exclusive 60% savings are unlocked below.</span>
+                                   Your diagnostic answers have been logged. By taking these five minutes to face yourself with honesty, you have officially started your path in <em className="font-playfair text-[#725853]">The 8-Week Inner Reset</em>.
                               </p>
 
                               {/* Nested Purchase Buttons */}
@@ -356,12 +354,12 @@ export default function AssessmentForm() {
                                         <div className="flex justify-between items-baseline mb-4">
                                              <h5 className="text-[16px] font-bold text-[#332521]">Full Pay</h5>
                                              <div className="text-right">
-                                                  <span className="text-[12px] text-[#9F928B] line-through block leading-none">$1,300</span>
-                                                  <span className="text-[22px] font-bold text-[#332521]">$475</span>
+                                                  <span className="text-[12px] text-[#9F928B] line-through block leading-none">$2,750</span>
+                                                  <span className="text-[22px] font-bold text-[#332521]">$575</span>
                                              </div>
                                         </div>
                                         <p className="text-[13px] text-[#4F4541] leading-relaxed mb-6 flex-1">
-                                             Get lifetime access to all 6 live sessions, companion workbooks, templates, and the unshakeable community space.
+                                             Get full access to all 8 pre-recorded modules, PDF workbooks, 8 live group coaching calls, and 2 private 1:1 sessions with Hirah.
                                         </p>
                                         <a 
                                              href="https://shop.hirahsaficoach.com/products/6-week-program-onetime" 

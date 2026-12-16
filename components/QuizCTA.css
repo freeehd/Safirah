@@ -7,8 +7,8 @@
   justify-content: center;
   width: calc(100% - 2rem);
   min-height: 0;
-  margin: 2.5rem auto;
-  padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1.25rem, 4vw, 3.5rem) 6.5rem;
+  margin: 1.5rem auto;
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem) 4.75rem;
   overflow: hidden;
   position: relative;
   border: 1px solid #dce5da;
@@ -51,7 +51,7 @@
   margin: 0 auto;
   color: #354f40;
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2.35rem, 5.2vw, 4.35rem);
+  font-size: clamp(1.85rem, 3.8vw, 3rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.035em;
@@ -73,7 +73,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 920px;
-  margin: 3rem auto 0;
+  margin: 2rem auto 0;
   padding: 0;
   border-top: 1px solid #dce4d9;
   border-bottom: 1px solid #dce4d9;

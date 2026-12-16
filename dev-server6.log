@@ -1,0 +1,235 @@
+
+> Hirah Safi-coaching@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.86.24:3000
+✓ Ready in 424ms
+
+[browser] ./app/events/6-week-program/page.tsx:740:17
+Expected '</', got 'jsx text'
+  738 |           </div>
+  739 |         </AnimatedContent>
+> 740 |       </section>
+      |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 741 |
+      | ^
+> 742 |       {/* ================================================================ */}
+      | ^^^^^^
+  743 |       {/* 4. THE 8-WEEK ROADMAP — list + detail on one quiet surface */}
+  744 |       {/* ================================================================ */}
+  745 |       <section
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./app/events/6-week-program/page.tsx [Client Component Browser]
+    ./app/events/6-week-program/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/events/6-week-program/page.tsx [Client Component SSR]
+    ./app/events/6-week-program/page.tsx [Server Component] 
+    at handleErrors (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+    at processMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13914:21)
+    at WebSocket.handleMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13358:52) (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+[browser] ./app/events/6-week-program/page.tsx:740:17
+Expected '</', got 'jsx text'
+  738 |           </div>
+  739 |         </AnimatedContent>
+> 740 |       </section>
+      |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 741 |
+      | ^
+> 742 |       {/* ================================================================ */}
+      | ^^^^^^
+  743 |       {/* 4. THE 8-WEEK ROADMAP — list + detail on one quiet surface */}
+  744 |       {/* ================================================================ */}
+  745 |       <section
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./app/events/6-week-program/page.tsx [Client Component Browser]
+    ./app/events/6-week-program/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/events/6-week-program/page.tsx [Client Component SSR]
+    ./app/events/6-week-program/page.tsx [Server Component] 
+    at handleErrors (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+    at processMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13914:21)
+    at WebSocket.handleMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13358:52) (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+[browser] ./app/events/6-week-program/page.tsx:740:17
+Expected '</', got 'jsx text'
+  738 |           </div>
+  739 |         </AnimatedContent>
+> 740 |       </section>
+      |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 741 |
+      | ^
+> 742 |       {/* ================================================================ */}
+      | ^^^^^^
+  743 |       {/* 4. THE 8-WEEK ROADMAP — list + detail on one quiet surface */}
+  744 |       {/* ================================================================ */}
+  745 |       <section
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./app/events/6-week-program/page.tsx [Client Component Browser]
+    ./app/events/6-week-program/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/events/6-week-program/page.tsx [Client Component SSR]
+    ./app/events/6-week-program/page.tsx [Server Component] 
+    at handleErrors (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+    at processMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13914:21)
+    at WebSocket.handleMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13358:52) (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+[browser] ./app/events/6-week-program/page.tsx:740:17
+Expected '</', got 'jsx text'
+  738 |           </div>
+  739 |         </AnimatedContent>
+> 740 |       </section>
+      |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 741 |
+      | ^
+> 742 |       {/* ================================================================ */}
+      | ^^^^^^
+  743 |       {/* 4. THE 8-WEEK ROADMAP — list + detail on one quiet surface */}
+  744 |       {/* ================================================================ */}
+  745 |       <section
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./app/events/6-week-program/page.tsx [Client Component Browser]
+    ./app/events/6-week-program/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/events/6-week-program/page.tsx [Client Component SSR]
+    ./app/events/6-week-program/page.tsx [Server Component] 
+    at handleErrors (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+    at processMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13914:21)
+    at WebSocket.handleMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13358:52) (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+[browser] ./app/events/6-week-program/page.tsx:440:19
+Expected '</', got 'jsx text'
+  438 |                 className="mt-1 gap-x-[0.22em] italic font-semibold text-[#7E243C]"
+  439 |               />
+> 440 |             </div>
+      |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 441 |
+      | ^
+> 442 |             <p className="mt-5 max-w-xl font-lato text-base sm:text-lg leading-relaxed te...
+      | ^^^^^^^^^^^^
+  443 |               <strong>The 8-Week Inner Reset</strong> takes you from exhausted autopilot to
+  444 |               unshakeable self-mastery — rewiring the subconscious beliefs, habits, and c...
+  445 |               that willpower alone could never touch.
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./app/events/6-week-program/page.tsx [Client Component Browser]
+    ./app/events/6-week-program/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/events/6-week-program/page.tsx [Client Component SSR]
+    ./app/events/6-week-program/page.tsx [Server Component] 
+    at handleErrors (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+    at processMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13914:21)
+    at WebSocket.handleMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13358:52) (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+[browser] ./app/events/6-week-program/page.tsx:440:19
+Expected '</', got 'jsx text'
+  438 |                 className="mt-1 gap-x-[0.22em] italic font-semibold text-[#7E243C]"
+  439 |               />
+> 440 |             </div>
+      |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 441 |
+      | ^
+> 442 |             <p className="mt-5 max-w-xl font-lato text-base sm:text-lg leading-relaxed te...
+      | ^^^^^^^^^^^^
+  443 |               <strong>The 8-Week Inner Reset</strong> takes you from exhausted autopilot to
+  444 |               unshakeable self-mastery — rewiring the subconscious beliefs, habits, and c...
+  445 |               that willpower alone could never touch.
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./app/events/6-week-program/page.tsx [Client Component Browser]
+    ./app/events/6-week-program/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/events/6-week-program/page.tsx [Client Component SSR]
+    ./app/events/6-week-program/page.tsx [Server Component] 
+    at handleErrors (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+    at processMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13914:21)
+    at WebSocket.handleMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13358:52) (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+[browser] ./app/events/6-week-program/page.tsx:440:19
+Expected '</', got 'jsx text'
+  438 |                 className="mt-1 gap-x-[0.22em] italic font-semibold text-[#7E243C]"
+  439 |               />
+> 440 |             </div>
+      |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 441 |
+      | ^
+> 442 |             <p className="mt-5 max-w-xl font-lato text-base sm:text-lg leading-relaxed te...
+      | ^^^^^^^^^^^^
+  443 |               <strong>The 8-Week Inner Reset</strong> takes you from exhausted autopilot to
+  444 |               unshakeable self-mastery — rewiring the subconscious beliefs, habits, and c...
+  445 |               that willpower alone could never touch.
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./app/events/6-week-program/page.tsx [Client Component Browser]
+    ./app/events/6-week-program/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/events/6-week-program/page.tsx [Client Component SSR]
+    ./app/events/6-week-program/page.tsx [Server Component] 
+    at handleErrors (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+    at processMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13914:21)
+    at WebSocket.handleMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13358:52) (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+[browser] ./app/events/6-week-program/page.tsx:440:19
+Expected '</', got 'jsx text'
+  438 |                 className="mt-1 gap-x-[0.22em] italic font-semibold text-[#7E243C]"
+  439 |               />
+> 440 |             </div>
+      |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 441 |
+      | ^
+> 442 |             <p className="mt-5 max-w-xl font-lato text-base sm:text-lg leading-relaxed te...
+      | ^^^^^^^^^^^^
+  443 |               <strong>The 8-Week Inner Reset</strong> takes you from exhausted autopilot to
+  444 |               unshakeable self-mastery — rewiring the subconscious beliefs, habits, and c...
+  445 |               that willpower alone could never touch.
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./app/events/6-week-program/page.tsx [Client Component Browser]
+    ./app/events/6-week-program/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/events/6-week-program/page.tsx [Client Component SSR]
+    ./app/events/6-week-program/page.tsx [Server Component] 
+    at handleErrors (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+    at processMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13914:21)
+    at WebSocket.handleMessage (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13358:52) (file://F:/WORK/Hirah Baji/Safirah/.next/dev/static/chunks/node_modules_next_dist_client_0fhqo1d._.js:13851:21)
+ GET /events/6-week-program 200 in 384ms (next.js: 62ms, proxy.ts: 100ms, application-code: 222ms)
+ GET /events/6-week-program 200 in 55ms (next.js: 5ms, proxy.ts: 3ms, application-code: 48ms)
+ GET /events/6-week-program 200 in 59ms (next.js: 5ms, proxy.ts: 4ms, application-code: 50ms)
+ GET /events/6-week-program 200 in 68ms (next.js: 6ms, proxy.ts: 5ms, application-code: 58ms)
+ GET /events/6-week-program 200 in 57ms (next.js: 5ms, proxy.ts: 4ms, application-code: 48ms)
+ GET /events/6-week-program 200 in 50ms (next.js: 5ms, proxy.ts: 3ms, application-code: 41ms)
+ GET /events/6-week-program 200 in 52ms (next.js: 5ms, proxy.ts: 3ms, application-code: 45ms)
+ GET /events/6-week-program 200 in 50ms (next.js: 5ms, proxy.ts: 3ms, application-code: 43ms)
+ GET /events/6-week-program 200 in 55ms (next.js: 5ms, proxy.ts: 3ms, application-code: 47ms)
+ GET /events/6-week-program 200 in 59ms (next.js: 4ms, proxy.ts: 3ms, application-code: 52ms)

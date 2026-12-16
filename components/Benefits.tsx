@@ -45,7 +45,7 @@ const Benefits = () => {
     <section
       ref={sectionRef}
       className="
-        relative overflow-hidden py-16 md:py-20
+        relative overflow-hidden py-10 md:py-14
       "
       aria-labelledby="benefits-title"
     >
@@ -73,7 +73,7 @@ const Benefits = () => {
 
         <h2
           id="benefits-title"
-          className="mt-4 font-playfair text-3xl sm:text-4xl md:text-5xl leading-tight tracking-tight"
+          className="mt-3 font-playfair text-3xl sm:text-4xl leading-tight tracking-tight"
           style={{ color: pastel.text }}
         >
           Create a Business and Life You Genuinely Love

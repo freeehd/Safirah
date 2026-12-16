@@ -1,0 +1,63 @@
+
+> Hirah Safi-coaching@0.1.0 build
+> next build
+
+▲ Next.js 16.2.6 (Turbopack)
+
+  Creating an optimized production build ...
+(node:19400) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:16912) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✓ Compiled successfully in 4.6s
+  Running TypeScript ...
+  Finished TypeScript in 8.3s ...
+  Collecting page data using 15 workers ...
+⚠ Using edge runtime on a page currently disables static generation for that page
+  Generating static pages using 15 workers (0/31) ...
+  Generating static pages using 15 workers (7/31) 
+  Generating static pages using 15 workers (15/31) 
+  Generating static pages using 15 workers (23/31) 
+✓ Generating static pages using 15 workers (31/31) in 525ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /api/checkout
+├ ƒ /api/consult
+├ ƒ /api/consultations
+├ ƒ /api/lead
+├ ƒ /api/og
+├ ○ /blog
+├ ● /blog/[slug]
+│ ├ /blog/overcoming-imposter-syndrome-faith-aligned-approach
+│ ├ /blog/building-business-with-barakah
+│ └ /blog/pricing-with-confidence-muslim-women
+├ ○ /congrats
+├ ○ /contact
+├ ○ /events
+├ ○ /events/6-week-program
+├ ○ /events/bloom-and-belong
+├ ○ /events/bloom-and-belong/success
+├ ○ /events/free-time-management-masterclass
+├ ○ /events/golden-pearl
+├ ○ /events/resilient-workshop
+├ ○ /events/soulmate-workshop
+├ ○ /events/vision-clarity-lab
+├ ○ /events/workshops
+├ ○ /quiz
+├ ○ /review
+├ ○ /robots.txt
+├ ○ /services
+├ ƒ /sitemap.txt
+└ ○ /sitemap.xml
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -1,0 +1,16 @@
+
+> Hirah Safi-coaching@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.86.24:3000
+✓ Ready in 419ms
+
+(node:14264) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ GET /events/6-week-program 200 in 621ms (next.js: 69ms, proxy.ts: 88ms, application-code: 464ms)
+ GET /events/6-week-program 200 in 87ms (next.js: 5ms, proxy.ts: 3ms, application-code: 80ms)
+ GET /events/6-week-program 200 in 89ms (next.js: 5ms, proxy.ts: 3ms, application-code: 81ms)
+ GET /events/6-week-program 200 in 110ms (next.js: 5ms, proxy.ts: 3ms, application-code: 102ms)
+[?25h

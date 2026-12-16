@@ -268,11 +268,29 @@ function renderBlock(block: Block, index: number) {
    PAGE CONTENT VIEW
    ============================================================ */
 function PageContentView({ content, isRightSide }: { content: PageContent | null; isRightSide?: boolean }) {
+  const side = isRightSide ? 'wb-is-right' : 'wb-is-left';
+
+  /* The first spread's left side is the inside cover: it used to render as a
+     blank page, which read as an unfinished book. */
   if (!content || content.blocks.length === 0) {
-    return <div className={`wb-page-content ${isRightSide ? 'wb-is-right' : 'wb-is-left'}`} />;
+    const isInsideCover = !content || content.pageNumber === 0;
+    return (
+      <div className={`wb-page-content ${side}`}>
+        {isInsideCover && (
+          <div className="wb-inside">
+            <span className="wb-inside-mark">Hirah Safi</span>
+            <span className="wb-inside-rule" />
+            <p className="wb-inside-title">Let It Go</p>
+            <p className="wb-inside-sub">Release your limiting beliefs</p>
+            <span className="wb-inside-rule" />
+            <p className="wb-inside-note">The 8-Week Inner Reset · coaching workbook</p>
+          </div>
+        )}
+      </div>
+    );
   }
   return (
-    <div className={`wb-page-content ${isRightSide ? 'wb-is-right' : 'wb-is-left'}`}>
+    <div className={`wb-page-content ${side}`}>
       {content.headerLabel && <div className="wb-header"><span>Hirah Safi</span><span>{content.headerLabel}</span></div>}
       <div className="flex-1">
         {content.blocks.map((block, i) => renderBlock(block, i))}
@@ -477,32 +495,32 @@ export default function Workbook() {
            WORKBOOK CSS — Self-contained, scoped via .wb- prefix
            ============================================================ */
         .wb-viewport {
-          --wb-bg: #F7F5F2;
-          --wb-bg-mid: #EFEBE6;
-          --wb-cover-bg: #FAF9F8;
-          --wb-page-paper: #FFFFFF;
-          --wb-page-edge: #F4EFEA;
-          --wb-page-edge-shadow: #E8DED5;
-          --wb-text-primary: #4A423E;
-          --wb-text-secondary: #8A7E78;
-          --wb-text-light: #B4A9A4;
-          --wb-accent: #D4A3A3;
-          --wb-accent-dark: #B88686;
-          --wb-divider: #F0EAE6;
-          --wb-nav-border: rgba(74, 66, 62, 0.12);
-          --wb-nav-text: rgba(74, 66, 62, 0.8);
-          --wb-nav-bg: rgba(255, 255, 255, 0.7);
-          --wb-box-pink: #FDF9F9;
-          --wb-box-purple: #F8F6FA;
-          --wb-box-tan: #FCFAF8;
-          --wb-border-pink: #F5E6E6;
-          --wb-border-purple: #EBE5F0;
+          --wb-bg: #FAF7F3;
+          --wb-bg-mid: #F2ECE6;
+          --wb-cover-bg: #FDFBF8;
+          --wb-page-paper: #FFFDFB;
+          --wb-page-edge: #F3ECE6;
+          --wb-page-edge-shadow: #E7DCD5;
+          --wb-text-primary: #1F1715;
+          --wb-text-secondary: #4A3D3A;
+          --wb-text-light: #7A6863;
+          --wb-accent: #7E243C;
+          --wb-accent-dark: #6B1D32;
+          --wb-divider: #EDE3DE;
+          --wb-nav-border: rgba(31, 23, 21, 0.14);
+          --wb-nav-text: #4A3D3A;
+          --wb-nav-bg: rgba(255, 255, 255, 0.88);
+          --wb-box-pink: #FCF4F6;
+          --wb-box-purple: #FAF5F7;
+          --wb-box-tan: #FBF6F1;
+          --wb-border-pink: #F0DDE3;
+          --wb-border-purple: #EDE2E8;
           --wb-page-w: 440px;
           --wb-page-h: 600px;
           --wb-page-depth: 24px;
           --wb-cover-overhang: 8px;
-          --wb-font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-          --wb-font-body: "Inter", -apple-system, sans-serif;
+          --wb-font-display: "Playfair Display", Georgia, serif;
+          --wb-font-body: Lato, -apple-system, sans-serif;
           --wb-ease-smooth: cubic-bezier(0.25, 1, 0.4, 1);
           --wb-ease-flip: cubic-bezier(0.4, 0, 0.2, 1);
           --wb-duration-open: 900ms;
@@ -717,33 +735,35 @@ export default function Workbook() {
           background: var(--wb-page-paper);
           padding: 24px;
         }
-        .wb-is-right { padding-left: 16px; padding-right: 32px; }
-        .wb-is-left { padding-left: 32px; padding-right: 16px; }
+        .wb-is-right { padding-left: 38px; padding-right: 26px; }
+        .wb-is-left { padding-left: 26px; padding-right: 38px; }
         .wb-header {
           display: flex; justify-content: space-between; align-items: center;
-          padding-bottom: 8px; margin-bottom: 12px;
+          padding-bottom: 9px; margin-bottom: 18px;
           border-bottom: 1px solid var(--wb-divider);
-          font-size: 8px; text-transform: uppercase; letter-spacing: 0.15em;
-          color: var(--wb-text-light); font-weight: 500;
+          font-size: 9px; text-transform: uppercase; letter-spacing: 0.13em;
+          color: var(--wb-text-light); font-weight: 600;
         }
         .wb-page-num {
-          margin-top: auto; padding-top: 8px;
+          margin-top: auto; padding-top: 10px;
+          border-top: 1px solid var(--wb-divider);
           text-align: center; font-weight: 700;
-          color: var(--wb-accent); font-size: 14px;
+          color: var(--wb-text-light); font-size: 11px;
+          letter-spacing: 0.12em; font-variant-numeric: tabular-nums;
         }
 
         /* ── Typography ── */
-        .wb-title { font-size: 18px; color: var(--wb-text-primary); margin-bottom: 4px; line-height: 1.3; }
-        .wb-subtitle { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--wb-accent); font-weight: 600; margin-bottom: 6px; }
-        .wb-text-p { font-size: 11px; line-height: 1.6; color: var(--wb-text-secondary); margin-bottom: 8px; }
-        .wb-quote p { font-size: 18px; font-style: italic; color: var(--wb-accent-dark); text-align: center; margin: 16px 0; padding: 0 8px; line-height: 1.3; white-space: pre-line; }
-        .wb-text-block { margin-bottom: 12px; }
-        .wb-text-title { font-weight: 700; font-size: 16px; margin-bottom: 4px; color: var(--wb-text-primary); }
+        .wb-title { font-size: 21px; color: var(--wb-text-primary); margin-bottom: 6px; line-height: 1.25; }
+        .wb-subtitle { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wb-accent); font-weight: 700; margin-bottom: 6px; }
+        .wb-text-p { font-size: 12.5px; line-height: 1.65; color: var(--wb-text-secondary); margin-bottom: 9px; }
+        .wb-quote p { font-size: 18px; font-style: italic; color: var(--wb-accent-dark); text-align: center; margin: 16px 0; padding: 0 8px; line-height: 1.35; white-space: pre-line; text-wrap: balance; }
+        .wb-text-block { margin-bottom: 14px; }
+        .wb-text-title { font-weight: 700; font-size: 16.5px; margin-bottom: 5px; color: var(--wb-text-primary); }
 
         /* ── Phase Block ── */
         .wb-block-phase {
           display: flex; flex-direction: column; align-items: center; text-align: center;
-          padding: 12px; border-radius: 12px; margin-bottom: 12px;
+          padding: 14px; border-radius: 4px; margin-bottom: 14px;
           background: var(--wb-box-pink); border: 1px solid var(--wb-border-pink);
         }
         .wb-step-num {
@@ -756,7 +776,7 @@ export default function Workbook() {
 
         /* ── NLP Block ── */
         .wb-block-nlp {
-          position: relative; padding: 16px 16px 12px; border-radius: 12px; margin-bottom: 12px;
+          position: relative; padding: 18px 16px 14px; border-radius: 4px; margin-bottom: 14px;
           background: var(--wb-box-purple); border: 1px solid var(--wb-border-purple);
           padding-top: 24px;
         }
@@ -766,10 +786,10 @@ export default function Workbook() {
           padding: 2px 8px; background: white;
           border-radius: 0 0 4px 4px;
           font-size: 8px; font-weight: 700; letter-spacing: 0.1em;
-          color: #A396BE; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+          color: var(--wb-accent); box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
-        .wb-nlp-title { font-weight: 700; font-size: 14px; color: #6B5A8E; margin-bottom: 4px; }
-        .wb-nlp-text { font-size: 11px; color: #867B99; line-height: 1.5; white-space: pre-line; }
+        .wb-nlp-title { font-weight: 700; font-size: 14.5px; color: var(--wb-text-primary); margin-bottom: 5px; }
+        .wb-nlp-text { font-size: 12px; color: var(--wb-text-secondary); line-height: 1.6; white-space: pre-line; }
 
         /* ── Prompt Block ── */
         .wb-block-prompt { display: flex; flex-direction: column; gap: 2px; margin-bottom: 6px; margin-top: 6px; }
@@ -786,10 +806,10 @@ export default function Workbook() {
 
         /* ── Tan Box ── */
         .wb-block-tan {
-          padding: 12px; border-radius: 12px; margin-bottom: 12px; text-align: center;
+          padding: 14px; border-radius: 4px; margin-bottom: 14px; text-align: center;
           background: var(--wb-box-tan); border: 1px solid #EFEBE6;
         }
-        .wb-tan-text { font-size: 14px; font-style: italic; color: #6A5E55; font-weight: 500; line-height: 1.3; }
+        .wb-tan-text { font-size: 14.5px; font-style: italic; color: var(--wb-text-primary); font-weight: 500; line-height: 1.4; text-wrap: balance; }
 
         /* ── Write Lines ── */
         .wb-write-lines { display: flex; flex-direction: column; gap: 16px; width: 100%; margin-bottom: 8px; margin-top: 4px; }
@@ -824,30 +844,56 @@ export default function Workbook() {
           filter: blur(80px);
           pointer-events: none;
         }
-        .wb-cover-content { margin-top: 48px; margin-bottom: 32px; z-index: 10; }
+        .wb-cover-content { margin-top: 56px; margin-bottom: 24px; z-index: 10; }
         .wb-cover-title {
-          font-size: 64px; font-weight: 900; text-transform: uppercase;
-          color: #B88686; line-height: 1; letter-spacing: 0.05em;
+          font-size: 38px; font-weight: 700; text-transform: uppercase;
+          font-family: var(--wb-font-display);
+          color: var(--wb-accent); line-height: 1.05; letter-spacing: 0.09em;
           margin: 0;
-          text-shadow: 0 1px 2px rgba(0,0,0,0.05);
         }
         .wb-cover-tagline {
-          font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
-          color: var(--wb-text-light); margin-top: 12px;
+          font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase;
+          color: var(--wb-text-light); margin-top: 12px; font-weight: 600;
         }
-        .wb-cover-divider { width: 48px; height: 2px; background: var(--wb-accent); margin-bottom: 32px; z-index: 10; opacity: 0.6; }
+        .wb-cover-divider { width: 44px; height: 1px; background: var(--wb-accent); margin-bottom: 30px; z-index: 10; opacity: 0.5; }
         .wb-cover-book-title {
-          font-size: 40px; font-weight: 700;
-          color: var(--wb-text-primary); margin-bottom: 8px; z-index: 10; line-height: 1;
+          font-size: 52px; font-weight: 700;
+          font-family: var(--wb-font-display);
+          color: var(--wb-text-primary); margin-bottom: 12px; z-index: 10; line-height: 1;
         }
         .wb-cover-subtitle {
-          font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
-          color: var(--wb-accent); z-index: 10;
+          font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+          color: var(--wb-text-light); z-index: 10;
         }
         .wb-cover-footer {
-          position: absolute; bottom: 32px;
-          font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
-          color: var(--wb-text-light); z-index: 10;
+          position: absolute; bottom: 34px;
+          font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+          color: var(--wb-text-light); z-index: 10; font-weight: 600;
+        }
+        .wb-cover-front { cursor: pointer; }
+        .wb-cover-front:focus-visible { outline: 2px solid var(--wb-accent); outline-offset: 4px; border-radius: var(--wb-radius-cover); }
+
+        /* ── Inside cover ── */
+        .wb-inside {
+          margin: auto; display: flex; flex-direction: column; align-items: center;
+          gap: 12px; text-align: center; padding: 0 8px;
+        }
+        .wb-inside-mark {
+          font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+          color: var(--wb-text-light); font-weight: 600;
+        }
+        .wb-inside-rule { width: 40px; height: 1px; background: var(--wb-divider); }
+        .wb-inside-title {
+          font-family: var(--wb-font-display); font-size: 34px; font-weight: 700;
+          color: var(--wb-text-primary); line-height: 1.1; margin: 0;
+        }
+        .wb-inside-sub {
+          font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+          color: var(--wb-accent); font-weight: 700; margin: 0;
+        }
+        .wb-inside-note {
+          font-size: 10.5px; letter-spacing: 0.04em; color: var(--wb-text-light);
+          font-weight: 500; margin: 0;
         }
 
         /* ── Navigation ── */
@@ -866,7 +912,7 @@ export default function Workbook() {
           background: var(--wb-nav-bg);
           border: 1px solid var(--wb-nav-border);
           color: var(--wb-nav-text);
-          font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+          font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
           cursor: pointer; transition: all 0.3s ease;
           backdrop-filter: blur(4px);
         }
@@ -874,23 +920,28 @@ export default function Workbook() {
           background: white;
           border-color: var(--wb-accent);
           color: var(--wb-accent);
-          box-shadow: 0 4px 12px rgba(212, 163, 163, 0.3);
+          box-shadow: 0 4px 14px rgba(126, 36, 60, 0.18);
         }
         .wb-nav-btn:active:not(:disabled) { transform: scale(0.96); }
         .wb-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; pointer-events: none; }
 
         /* ── Tap to open hint ── */
         .wb-hint {
-          position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-          font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
-          color: var(--wb-text-light);
+          position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+          font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+          color: var(--wb-accent); font-weight: 700;
+          padding: 9px 18px 9px 20px;
+          border: 1px solid var(--wb-accent);
+          border-radius: 999px;
+          background: rgba(255, 253, 251, 0.9);
           transition: opacity 0.6s ease;
           pointer-events: none;
-          display: flex; flex-direction: column; align-items: center; gap: 8px;
+          display: flex; flex-direction: row; align-items: center; gap: 10px;
+          white-space: nowrap;
         }
         .wb-hint-line {
-          width: 1px; height: 20px;
-          background: linear-gradient(to bottom, var(--wb-text-light), transparent);
+          width: 14px; height: 1px;
+          background: currentColor;
           opacity: 0.5;
         }
       `}</style>
@@ -941,7 +992,19 @@ export default function Workbook() {
         <div className="wb-spine" />
 
         {/* Front Cover */}
-        <div className="wb-cover wb-cover-front" onClick={bookState === 'closed' && !animLock ? openBook : undefined}>
+        <div
+          className="wb-cover wb-cover-front"
+          role={bookState === 'closed' ? 'button' : undefined}
+          tabIndex={bookState === 'closed' ? 0 : -1}
+          aria-label={bookState === 'closed' ? 'Open the workbook' : undefined}
+          onClick={bookState === 'closed' && !animLock ? openBook : undefined}
+          onKeyDown={(e) => {
+            if (bookState === 'closed' && !animLock && (e.key === 'Enter' || e.key === ' ')) {
+              e.preventDefault();
+              openBook();
+            }
+          }}
+        >
           <div className="wb-cover-face wb-cover-face-front">
             <CoverDesign />
           </div>
@@ -964,8 +1027,8 @@ export default function Workbook() {
 
       {/* Tap to open hint */}
       <div className={`wb-hint ${bookState === 'closed' ? '' : ''}`} style={{ opacity: bookState === 'closed' ? 1 : 0 }}>
-        <span>Tap to Open Workbook</span>
-        <div className="wb-hint-line" />
+        <span>Open the workbook</span>
+        <ChevronRight size={13} strokeWidth={2.5} aria-hidden="true" />
       </div>
     </div>
   );

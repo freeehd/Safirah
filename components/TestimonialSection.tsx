@@ -535,16 +535,16 @@ export default function TestimonialCarousel() {
   }, []);
 
   return (
-    <section className="w-full py-16 md:py-24 text-center" style={{ background: theme.bg }}>
+    <section className="w-full py-12 md:py-16 text-center" style={{ background: theme.bg }}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div 
-          className="mb-12 md:mb-16"
+          className="mb-8 md:mb-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
           <motion.div
-            className="inline-flex items-center gap-2 rounded-full border-2 px-5 py-2 text-sm mb-5 font-medium mx-auto"
+            className="inline-flex items-center gap-2 rounded-full border-2 px-4 py-1.5 text-xs sm:text-sm mb-4 font-medium mx-auto"
             style={{ 
               borderColor: theme.border, 
               background: theme.cardBg,
@@ -564,12 +564,12 @@ export default function TestimonialCarousel() {
             <Sparkles className="h-4 w-4" style={{ color: theme.accent }} />
           </motion.div>
           <h2 
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4 mx-auto" 
+            className="font-playfair text-3xl sm:text-4xl font-bold leading-tight mb-3 mx-auto" 
             style={{ color: theme.text, textAlign: 'center' }}
           >
             Real Stories,{' '}
             <span 
-              className="inline-block px-3 py-1 rounded-2xl" 
+              className="inline-block px-3 py-0.5 rounded-2xl" 
               style={{ 
                 background: theme.accentLight,
                 color: theme.accent
@@ -579,7 +579,7 @@ export default function TestimonialCarousel() {
             </span>
           </h2>
           <p 
-            className="mt-4 text-lg md:text-xl max-w-2xl leading-relaxed" 
+            className="mt-3 text-base md:text-lg max-w-2xl leading-relaxed" 
             style={{ color: theme.textLight, textAlign: 'center', marginLeft: 'auto', marginRight: 'auto' }}
           >
             Hear from the amazing women who've transformed their relationship with themselves
@@ -609,9 +609,9 @@ export default function TestimonialCarousel() {
                     key={i}
                     className="shrink-0"
                     style={{ 
-                      width: isMobile ? 'calc(85vw)' : '400px',
-                      maxWidth: isMobile ? '400px' : undefined,
-                      height: '340px',
+                      width: isMobile ? 'calc(84vw)' : '360px',
+                      maxWidth: isMobile ? '360px' : undefined,
+                      height: '295px',
                       padding: '4px'
                     }}
                   >

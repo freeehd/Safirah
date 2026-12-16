@@ -12,6 +12,12 @@
 @import 'tailwindcss';
 @custom-variant dark (&:is(.dark *));
 
+/* Keep Tailwind's source scan out of local tooling output. Chrome profile
+   caches inside these folders are file-locked and abort CSS compilation. */
+@source not "../.taste-skill";
+@source not "../.backup";
+@source not "../shots";
+
 :root {
   --text-color: #57534E;
   --highlight-color: #d29a89;
@@ -69,9 +75,7 @@ body {
   overflow-x: clip;
   padding-top: 6rem;
   /* Ensures a consistent cushion below the fixed navbar across all pages! */
-  background: linear-gradient(175deg, #f7f4f1 0%, #ecd9d2 60%, #E0c5bb 100%);
-  background-size: 100% 200%;
-  animation: gradient-background 30s ease infinite;
+  background: linear-gradient(180deg, #fcfbf9 0%, #fdf4f6 48%, #fbeaf0 100%);
 }
 
 .page-wrapper-2 {
@@ -187,28 +191,34 @@ body {
   box-sizing: border-box;
 }
 
-h1,
-h2,
-h3 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 700;
-}
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
 
-h1 {
-  font-size: clamp(2.5rem, 6vw, 3.8rem);
-  line-height: 1.2;
-  margin: 0 0 1.5rem 0;
-}
+  /* Componentised pages opt out of the legacy centred-paragraph rule:
+     <main class="copy-flush"> keeps copy flush-left with its own spacing.
+     Utilities still win, so explicit max-w-* / mx-auto / mb-* keep working. */
+  .copy-flush p {
+    max-width: none;
+    margin: 0;
+  }
 
-p {
-  font-size: clamp(1rem, 2.5vw, 1.125rem);
-  line-height: 1.8;
-  max-width: 650px;
-  margin: 0 auto 2.5rem auto;
-}
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 3.8rem);
+    line-height: 1.2;
+    margin: 0 0 1.5rem 0;
+  }
 
-@media (min-width: 992px) {
-  p {}
+  p {
+    font-size: clamp(1rem, 2.5vw, 1.125rem);
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 2.5rem auto;
+  }
 }
 
 .cta-button {
@@ -466,6 +476,10 @@ p {
 }
 
 @theme inline {
+  /* Typography: these back the font-playfair / font-lato utilities used
+     across the app. Without them the classes silently no-op. */
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-lato: Lato, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
