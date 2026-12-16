@@ -17,7 +17,7 @@ import ProgramInterestForm from '@/components/ProgramInterestForm';
 import StickyApplyBar from '@/components/StickyApplyBar';
 
 /* ------------------------------------------------------------------ */
-/* Content — taken from the programme document.                        */
+/* Content — taken from the program document.                        */
 /* ------------------------------------------------------------------ */
 
 interface Week {
@@ -205,7 +205,7 @@ const VOICES = [
 
 const FAQS = [
   {
-    q: 'I have tried courses and programmes before. How is this different?',
+    q: 'I have tried courses and programs before. How is this different?',
     a: 'Most of them change what you know. This changes what you do by default. Every week pairs a recorded session and a workbook of questions with a live group call, and you get two private sessions with Hirah — one at the start to set your direction, one at the end to lock it in.',
   },
   {
@@ -226,7 +226,7 @@ const FAQS = [
   },
   {
     q: 'What happens after I request a place?',
-    a: 'You will get an email with the full programme details, the enrolment options and a private link. Nothing is charged and nothing is booked until you choose to enrol from that email.',
+    a: 'You will get an email with the full program details, the enrolment options and a private link. Nothing is charged and nothing is booked until you choose to enrol from that email.',
   },
 ];
 
@@ -550,7 +550,7 @@ export default function InnerResetPage() {
       {/* ── The line the whole page rests on ─────────────────────── */}
       <section className="border-y border-[#E7DCD8] bg-[#7E243C] px-5 py-14 sm:px-8 md:py-16">
         <p className="mx-auto max-w-4xl text-center font-playfair text-[22px] italic leading-[1.45] text-white sm:text-[27px] md:text-[30px]">
-          You are not lacking discipline. You are running a programme you never chose — and it has
+          You are not lacking discipline. You are running a program you never chose — and it has
           been protecting you from something.
         </p>
       </section>
@@ -613,7 +613,7 @@ export default function InnerResetPage() {
           Built to rewire how you live — not to inspire you for one weekend.
         </h2>
         <p className="mt-4 max-w-[56ch] font-lato text-[16.5px] leading-[1.75] text-[#4A3D3A]">
-          Change that lasts comes from three things working together. This programme uses all three,
+          Change that lasts comes from three things working together. This program uses all three,
           in the same week, on the same problem.
         </p>
 
@@ -697,7 +697,7 @@ export default function InnerResetPage() {
         </div>
       </Chapter>
 
-      {/* ── 03 The eight weeks — the programme itself, full width ─── */}
+      {/* ── 03 The eight weeks — the program itself, full width ─── */}
       <section id="roadmap" className="scroll-mt-[104px] border-t border-[#E7DCD8] bg-[#FAF7F3] py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="flex flex-col gap-6 border-b border-[#E7DCD8] pb-9 md:flex-row md:items-end md:justify-between md:gap-14">
@@ -771,9 +771,9 @@ export default function InnerResetPage() {
             <ul className="mt-5 space-y-4">
               {[
                 'You want someone else to do the work, or a quick fix in one session.',
-                'You are in acute crisis and need clinical support rather than a group programme.',
+                'You are in acute crisis and need clinical support rather than a group program.',
                 'You want theory and inspiration without practising anything between weeks.',
-                'You are looking for a guarantee of a specific outcome in eight weeks.',
+                'You are unwilling to engage actively and work through the content and plans fully.',
               ].map((t) => (
                 <li key={t} className="flex items-start gap-3">
                   <Minus aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-[#7A6863]" />
@@ -815,7 +815,7 @@ export default function InnerResetPage() {
             </div>
             <p className="max-w-[36ch] font-lato text-[16px] leading-[1.75] text-[#4A3D3A] md:pb-2">
               Two clients, in their own words — and the workbook that carries every week of the
-              programme.
+              program.
             </p>
           </div>
 
@@ -892,7 +892,7 @@ export default function InnerResetPage() {
                 see, the door you keep leaving open.
               </p>
               <p>
-                In this programme she is with you for all eight weeks — on every live call, and
+                In this program she is with you for all eight weeks — on every live call, and
                 privately at the start and at the end.
               </p>
             </div>
@@ -987,8 +987,8 @@ export default function InnerResetPage() {
               </h2>
               <p className="mt-5 max-w-[42ch] font-lato text-[16px] leading-[1.75] text-white/70">
                 {applied
-                  ? 'Nothing else is needed from you right now. Hirah’s email will carry the programme details, the enrolment options and your private link — take all the time you need.'
-                  : 'Answer four short questions and we’ll email you the full programme details, the enrolment options and your private link. Nothing is charged, and nothing is booked, until you decide.'}
+                  ? 'Nothing else is needed from you right now. Hirah’s email will carry the program details, the enrolment options and your private link — take all the time you need.'
+                  : 'Answer four short questions and we’ll email you the full program details, the enrolment options and your private link. Nothing is charged, and nothing is booked, until you decide.'}
               </p>
 
               <ul className="mt-8 space-y-3 border-t border-white/12 pt-6">

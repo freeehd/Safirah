@@ -39,7 +39,7 @@ export default function FeaturedEventsSection() {
   const reduceMotion = Boolean(prefersReducedMotion);
 
   return (
-    <section className="relative isolate overflow-hidden px-5 py-12 sm:px-8 md:py-16">
+    <section className="relative isolate overflow-hidden px-5 py-10 sm:px-8 md:py-16">
       {/* Subtle pearlescent & blush ambient lightwash */}
       <div
         aria-hidden="true"
@@ -57,7 +57,7 @@ export default function FeaturedEventsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: reduceMotion ? 0 : 0.6, ease: EASE_OUT_EXPO }}
-          className="mb-7 flex flex-wrap items-end justify-between gap-4"
+          className="mb-5 flex flex-wrap items-end justify-between gap-3 sm:mb-7 sm:gap-4"
         >
           <div>
             <div className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#E6CFD6] bg-white/85 px-3.5 py-1.5 font-lato text-[10px] font-bold uppercase tracking-[0.22em] text-[#8E4357] shadow-[0_4px_14px_-6px_rgba(142,67,87,0.25)] backdrop-blur-md">
@@ -104,7 +104,7 @@ export default function FeaturedEventsSection() {
             {/* 1. Framed Portrait Slice */}
             <div
               className="relative overflow-hidden rounded-[1.45rem] md:col-span-2"
-              style={{ minHeight: 330, backgroundImage: 'linear-gradient(135deg, #FBE8E2 0%, #E8C5B8 100%)' }}
+              style={{ minHeight: 'clamp(196px, 44vw, 330px)', backgroundImage: 'linear-gradient(135deg, #FBE8E2 0%, #E8C5B8 100%)' }}
             >
               <Image
                 src={EVENT.image}
@@ -130,7 +130,7 @@ export default function FeaturedEventsSection() {
               </span>
 
               {/* Bottom frosted metadata bar */}
-              <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl border border-white/20 px-3.5 py-2 text-white backdrop-blur-md"
+              <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between rounded-lg border border-white/20 px-3 py-1.5 text-white backdrop-blur-md sm:inset-x-3 sm:bottom-3 sm:rounded-xl sm:px-3.5 sm:py-2"
                 style={{ backgroundColor: 'rgba(36,23,25,0.62)' }}>
                 <span className="font-lato text-[11px] font-semibold tracking-wide text-white/95">
                   {EVENT.metaLeft}
@@ -142,7 +142,7 @@ export default function FeaturedEventsSection() {
             </div>
 
             {/* 2. Pitch + 2×2 Bento Deliverables */}
-            <div className="grid grid-cols-1 items-center gap-6 px-4 py-6 sm:px-6 md:col-span-3 md:grid-cols-2 md:gap-6 md:py-5 md:pl-6 md:pr-4">
+            <div className="grid grid-cols-1 items-center gap-5 px-4 py-5 sm:gap-6 sm:px-6 sm:py-6 md:col-span-3 md:grid-cols-2 md:gap-6 md:py-5 md:pl-6 md:pr-4">
               {/* Editorial Pitch */}
               <div>
                 <div className="flex items-center gap-2.5">
@@ -152,22 +152,22 @@ export default function FeaturedEventsSection() {
                   </p>
                 </div>
 
-                <h3 className="mt-2.5 text-balance font-playfair text-[26px] font-bold leading-[1.06] tracking-[-0.015em] text-[#2A1D1A] sm:text-[30px] xl:text-[32px]">
+                <h3 className="mt-2.5 text-balance font-playfair text-[24px] font-bold leading-[1.06] tracking-[-0.015em] text-[#2A1D1A] sm:text-[30px] xl:text-[32px]">
                   {EVENT.title}
                 </h3>
 
-                <p className="mt-1.5 font-playfair text-[16px] italic leading-snug text-[#B24C67] sm:text-[17px]">
+                <p className="mt-1.5 font-playfair text-[15px] italic leading-snug text-[#B24C67] sm:text-[17px]">
                   {EVENT.tagline}
                 </p>
 
-                <p className="mt-3 max-w-[44ch] font-lato text-[13.5px] leading-[1.68] text-[#574946] sm:text-[14px]">
+                <p className="mt-3 hidden max-w-[44ch] font-lato text-[13.5px] leading-[1.68] text-[#574946] sm:block sm:text-[14px]">
                   {EVENT.description}
                 </p>
 
                 <div className="mt-5 flex flex-wrap items-center gap-3">
                   <Link
                     href={EVENT.href}
-                    className="group/cta inline-flex items-center gap-3 rounded-full py-2.5 pl-5 pr-2 font-lato text-[13px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5"
+                    className="group/cta inline-flex w-full items-center justify-center gap-3 rounded-full py-3 pl-5 pr-2 font-lato text-[13px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 sm:w-auto sm:py-2.5"
                     style={{ backgroundColor: '#2A1D1A' }}
                   >
                     <span>Explore the programme</span>
@@ -179,7 +179,7 @@ export default function FeaturedEventsSection() {
               </div>
 
               {/* 2×2 Tactile Deliverable Bento Grid */}
-              <ul className="grid grid-cols-2 gap-2.5 border-t border-[#EFE1E5] pt-5 sm:gap-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+              <ul className="grid grid-cols-2 gap-x-3 gap-y-2.5 border-t border-[#EFE1E5] pt-4 sm:gap-2.5 sm:gap-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
                 {POINTS.map(({ icon: Icon, count, title, detail }, index) => (
                   <motion.li
                     key={title}
@@ -191,25 +191,25 @@ export default function FeaturedEventsSection() {
                       delay: reduceMotion ? 0 : 0.08 + index * 0.06,
                       ease: EASE_OUT_EXPO,
                     }}
-                    className="group/tile relative flex flex-col justify-between rounded-2xl border border-[#EFE0E4] bg-white/90 p-3.5 shadow-[0_10px_26px_-20px_rgba(74,45,52,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D7A7B6] hover:bg-white hover:shadow-[0_16px_32px_-18px_rgba(178,76,103,0.28)] sm:p-4"
+                    className="group/tile relative flex flex-col justify-between rounded-xl border border-[#EFE0E4] bg-white/90 p-2 sm:rounded-2xl sm:p-3 shadow-[0_10px_26px_-20px_rgba(74,45,52,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D7A7B6] hover:bg-white hover:shadow-[0_16px_32px_-18px_rgba(178,76,103,0.28)] sm:p-4"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#F3DCE2] bg-[#FDF3F5] text-[#B24C67] transition-colors duration-300 group-hover/tile:border-[#B24C67] group-hover/tile:bg-[#B24C67] group-hover/tile:text-white">
-                        <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.9} />
+                      <span className="flex h-6 w-6 items-center justify-center rounded-lg border border-[#F3DCE2] bg-[#FDF3F5] text-[#B24C67] sm:h-8 sm:w-8 sm:rounded-xl transition-colors duration-300 group-hover/tile:border-[#B24C67] group-hover/tile:bg-[#B24C67] group-hover/tile:text-white">
+                        <Icon aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={1.9} />
                       </span>
                       <span
                         aria-hidden="true"
-                        className="font-playfair text-[17px] font-bold italic leading-none text-[#DAB8C2] transition-colors duration-300 group-hover/tile:text-[#B24C67]"
+                        className="hidden font-playfair text-[17px] font-bold italic leading-none text-[#DAB8C2] sm:block transition-colors duration-300 group-hover/tile:text-[#B24C67]"
                       >
                         {count}
                       </span>
                     </div>
 
-                    <div className="mt-3">
-                      <span className="block font-lato text-[12.5px] font-bold leading-snug text-[#2A1D1A] sm:text-[13px]">
+                    <div className="mt-2 sm:mt-3">
+                      <span className="block font-lato text-[11.5px] font-bold leading-tight text-[#2A1D1A] sm:text-[13px] sm:leading-snug">
                         {title}
                       </span>
-                      <span className="mt-0.5 block font-lato text-[11px] leading-snug text-[#73615D] sm:text-[11.5px]">
+                      <span className="mt-0.5 hidden font-lato text-[11.5px] leading-snug text-[#73615D] sm:block">
                         {detail}
                       </span>
                     </div>

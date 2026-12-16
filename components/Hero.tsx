@@ -21,13 +21,13 @@ const Hero = () => {
 
   return (
     <section
-      className="relative -mt-24 overflow-hidden pb-14 pt-24 sm:pt-28 md:pb-20"
+      className="relative -mt-24 overflow-hidden pb-4 pt-20 sm:pb-14 sm:pt-28 md:pb-20"
       style={{
         background:
           'radial-gradient(circle at 8% 12%, rgba(253, 226, 234, 0.9), transparent 46%), radial-gradient(circle at 92% 8%, rgba(250, 210, 225, 0.75), transparent 44%), radial-gradient(circle at 70% 95%, rgba(255, 240, 233, 0.9), transparent 40%), #FCFBF9',
       }}
     >
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-5 px-5 sm:gap-10 sm:gap-10 sm:px-8 lg:grid-cols-2 lg:gap-16">
         {/* ── Statement ─────────────────────────────────────────── */}
         <div className="order-2 lg:order-1">
           <motion.p
@@ -40,26 +40,28 @@ const Hero = () => {
 
           <motion.h1
             {...rise(0.08)}
-            className="mt-6 text-balance font-playfair text-[clamp(2.4rem,5vw,3.7rem)] font-bold leading-[1.04] tracking-[-0.02em] text-[#2F2724]"
+            className="mt-6 text-balance font-playfair text-[clamp(1.8rem,5vw,3.7rem)] font-bold leading-[1.04] tracking-[-0.02em] text-[#2F2724]"
           >
-            Build the business.{' '}
-            <span className="text-[#B2546D] italic">Become</span> the woman who can hold it.
+            New mind. New life.{' '}
+            <span className="text-[#B2546D] italic">
+              Become the woman you always wanted to be.
+            </span>
           </motion.h1>
 
           <motion.p
             {...rise(0.16)}
-            className="mt-5 max-w-[46ch] font-lato text-[16.5px] leading-[1.75] text-[#524844] sm:text-[17.5px]"
+            className="mt-4 max-w-[46ch] sm:mt-5 font-lato text-[16.5px] leading-[1.75] text-[#524844] sm:text-[17.5px]"
           >
-            I&apos;m <strong className="font-bold text-[#2F2724]">Hirah Safi</strong>. I work with
-            women building something real who keep hitting the same inner ceiling — the mindset, the
-            inherited rules, the habits that undo the strategy. We fix the inside so the outside can
-            hold.
+            I&apos;m <strong className="font-bold text-[#2F2724]">Hirah Safi</strong>, a mindset and
+            NLP coach. I work with women who are tired of feeling stuck in the same thoughts, the same
+            fears, the same old story about who they are. Together, we find the belief that&apos;s
+            holding you back and change it — so you can feel clear, worthy and aligned again.
           </motion.p>
 
-          <motion.div {...rise(0.24)} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <motion.div {...rise(0.24)} className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-8">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2.5 rounded-full bg-[#C86D85] px-7 py-3.5 font-lato text-[15.5px] font-bold text-white shadow-[0_14px_30px_-14px_rgba(200,109,133,0.9)] transition-all hover:-translate-y-0.5 hover:bg-[#B45A72] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C86D85] focus-visible:ring-offset-2"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-[#C86D85] px-7 py-3 font-lato text-[15.5px] font-bold text-white shadow sm:py-3.5-[0_14px_30px_-14px_rgba(200,109,133,0.9)] transition-all hover:-translate-y-0.5 hover:bg-[#B45A72] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C86D85] focus-visible:ring-offset-2"
             >
               Book a consultation
               <svg
@@ -86,7 +88,7 @@ const Hero = () => {
 
           <motion.dl
             {...rise(0.32)}
-            className="mt-9 grid max-w-lg grid-cols-3 gap-6 border-t border-[#EBCFD8] pt-6"
+            className="mt-5 grid max-w-lg grid-cols-3 pt-0 sm:mt-9 gap-6 border-t border-[#EBCFD8] pt-4 sm:pt-6"
           >
             {[
               ['500+', 'Women coached'],
@@ -97,7 +99,7 @@ const Hero = () => {
                 <dt className="mt-1.5 font-lato text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#7A6A66]">
                   {label}
                 </dt>
-                <dd className="font-playfair text-[26px] font-bold leading-none text-[#2F2724]">
+                <dd className="font-playfair text-[22px] font-bold leading-none text-[#2F2724] sm:text-[26px]">
                   {value}
                 </dd>
               </div>
@@ -112,7 +114,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           className="order-1 lg:order-2"
         >
-          <div className="relative mx-auto w-full max-w-[400px] lg:ml-auto lg:mr-0">
+          <div className="relative mx-auto w-full max-w-[170px] sm:max-w-[400px] lg:ml-auto lg:mr-0">
             <div
               aria-hidden="true"
               className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-[999px] rounded-b-md border border-[#F2C6D2] bg-white/40"
