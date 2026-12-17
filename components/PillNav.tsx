@@ -502,13 +502,13 @@ const PillNav: React.FC<PillNavProps> = ({
         {isRouterLink(homeHref) ? (
           <Link href={homeHref} className="glass-pill px-5 py-3 rounded-full no-underline">
             <span className="text-xl font-serif font font-semibold -tracking-tight" style={{ color: resolvedPillTextColor }}>
-              Hirah Safi Coaching
+              Life and Successs Coach
             </span>
           </Link>
         ) : (
           <a href={homeHref} className="glass-pill px-5 py-3 rounded-full no-underline">
             <span className="text-xl font-serif font font-semibold -tracking-tight" style={{ color: resolvedPillTextColor }}>
-              Hirah Safi Coaching
+              Life and Successs Coach
             </span>
           </a>
         )}
@@ -562,13 +562,13 @@ const PillNav: React.FC<PillNavProps> = ({
             {isRouterLink(homeHref) ? (
               <Link href={homeHref} className="glass-pill px-4 py-2 rounded-full no-underline inline-flex items-center">
                 <span className="text-sm font-serif font font-semibold -tracking-tight" style={{ color: resolvedPillTextColor }}>
-                  Hirah Safi Coaching
+                  Life and Successs Coach
                 </span>
               </Link>
             ) : (
               <a href={homeHref} className="glass-pill px-4 py-2 rounded-full no-underline inline-flex items-center">
                 <span className="text-sm font-serif font font-semibold -tracking-tight" style={{ color: resolvedPillTextColor }}>
-                  Hirah Safi Coaching
+                  Life and Successs Coach
                 </span>
               </a>
             )}
@@ -772,7 +772,7 @@ const PillNav: React.FC<PillNavProps> = ({
               style={{ background: 'linear-gradient(90deg, transparent, #d29a89, transparent)' }}
             />
             <p className="text-xs tracking-wide" style={{ color: '#57534E', opacity: 0.5 }}>
-              Hirah Safi Coaching
+              Life and Successs Coach
             </p>
           </div>
         </div>

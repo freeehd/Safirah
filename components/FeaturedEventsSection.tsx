@@ -65,8 +65,8 @@ export default function FeaturedEventsSection() {
               Featured event
             </div>
             <h2 className="font-playfair text-[28px] font-bold leading-[1.1] tracking-[-0.015em] text-[#2A1D1A] sm:text-[36px]">
-              Make space for your{' '}
-              <span className="font-normal italic text-[#B24C67]">becoming.</span>
+              New belief. New choices. {' '}
+              <span className="font-normal italic text-[#B24C67]">New you.</span>
             </h2>
           </div>
 
